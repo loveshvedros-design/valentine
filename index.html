@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Pick Me? 💌</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffc9e3, #ffdde1);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    color: #ff3b6b;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  .heart {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .heart:hover {
+    transform: scale(1.2);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+  }
+
+  .yes {
+    background-color: #ff3b6b;
+  }
+
+  .no {
+    background-color: #ff85a2;
+    position: relative;
+  }
+
+  .no:hover {
+    transform: translateX(80px) translateY(-10px);
+  }
+
+  .message {
+    display: none;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #fff;
+  }
+
+  /* small hearts animation */
+  .small-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 3s ease-in infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity:1;}
+    100% { transform: translateY(-200px) scale(1.5); opacity:0;}
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Will you pick me to be your Valentine?</h1>
+<p>💌 Tap a heart below 💖</p>
+
+<div class="heart" id="heart">❤️</div>
+
+<div class="message" id="message">
+  Aww… you picked right ❤️ I knew my soulmate would say yes 😳💕<br>
+  — from Lovesh 💌
+</div>
+
+<div>
+  <button class="btn yes" id="yesBtn">Yes 💖</button>
+  <button class="btn no" id="noBtn">No 😅</button>
+</div>
+
+<script>
+  const heart = document.getElementById('heart');
+  const message = document.getElementById('message');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+
+  // Heart click animation
+  heart.addEventListener('click', () => {
+    createHeart(Math.random()*window.innerWidth, window.innerHeight);
+  });
+
+  yesBtn.addEventListener('click', () => {
+    message.style.display = 'block';
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+  });
+
+  // Small hearts appear where clicked
+  function createHeart(x,y){
+    const h = document.createElement('div');
+    h.className = 'small-heart';
+    h.style.left = x+'px';
+    h.style.bottom = 0;
+    h.textContent = '💖';
+    document.body.appendChild(h);
+    setTimeout(()=> h.remove(),3000);
+  }
+
+  // No button dodge
+  noBtn.addEventListener('mouseenter', () => {
+    const offsetX = (Math.random()-0.5)*150;
+    const offsetY = (Math.random()-0.5)*50;
+    noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+  });
+</script>
+
+</body>
+</html>
